@@ -127,6 +127,49 @@
   }
 }
 
+/* ========================================
+   태블릿 접속 차단 화면
+======================================== */
+
+#tablet-block-notice {
+  display: none;
+}
+
+html[data-tablet-blocked="true"] #game-stage {
+  display: none !important;
+}
+
+html[data-tablet-blocked="true"] #tablet-block-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 32px;
+  box-sizing: border-box;
+
+  background: #080808;
+  color: #ffffff;
+  font-family: "Malgun Gothic", sans-serif;
+  text-align: center;
+}
+
+#tablet-block-notice .tablet-title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#tablet-block-notice .tablet-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #aaaaaa;
+}
+
 </style>
 </head>
 
@@ -149,6 +192,21 @@
   </div>
 </div>
 
+<!-- ========================================
+     태블릿 접속 차단 안내
+======================================== -->
+
+<div id="tablet-block-notice">
+  <div class="tablet-title">
+    지원하지 않는 기기입니다.
+  </div>
+
+  <div class="tablet-description">
+    이 게임은 PC 및 스마트폰 세로 화면에서만
+    플레이할 수 있습니다.
+  </div>
+</div>
+
 <div id="game-stage">
   <iframe
     id="game-frame"
@@ -158,15 +216,6 @@
   ></iframe>
 </div>
 
-<!-- ========================================
-     PC 및 모바일 게임 실행
-======================================== -->
-
-<script>
-  const initialGameFrame = document.getElementById("game-frame");
-
-  initialGameFrame.src = initialGameFrame.dataset.src;
-</script>
 
 <script>
 /* ========================================
@@ -211,12 +260,35 @@ function resizeGame() {
     ? "landscape"
     : "portrait";
 
+      /* ========================================
+     태블릿 접속 차단
+     PC와 스마트폰은 기존 방식으로 실행
+  ======================================== */
+
+  const tabletBlocked = deviceType === "tablet";
+
+  document.documentElement.dataset.tabletBlocked =
+    tabletBlocked ? "true" : "false";
+
+  if (tabletBlocked) {
+    if (gameFrame.hasAttribute("src")) {
+      gameFrame.removeAttribute("src");
+    }
+
+    return;
+  }
+
+  if (!gameFrame.hasAttribute("src")) {
+    gameFrame.src = gameFrame.dataset.src;
+  }
+
   // 기기 종류 판별
   const deviceType = !touchLayout
     ? "desktop"
     : Math.min(screenWidth, screenHeight) <= 600
       ? "phone"
       : "tablet";
+
 
   const gameDocument = getGameDocument();
 
