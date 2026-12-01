@@ -216,6 +216,15 @@ html[data-tablet-blocked="true"] #tablet-block-notice {
   ></iframe>
 </div>
 
+<!-- ========================================
+     PC 및 모바일 게임 실행
+======================================== -->
+<script>
+  const initialGameFrame = document.getElementById("game-frame");
+
+  initialGameFrame.src = initialGameFrame.dataset.src;
+</script>
+
 
 <script>
 /* ========================================
@@ -260,27 +269,6 @@ function resizeGame() {
     ? "landscape"
     : "portrait";
 
-      /* ========================================
-     태블릿 접속 차단
-     PC와 스마트폰은 기존 방식으로 실행
-  ======================================== */
-
-  const tabletBlocked = deviceType === "tablet";
-
-  document.documentElement.dataset.tabletBlocked =
-    tabletBlocked ? "true" : "false";
-
-  if (tabletBlocked) {
-    if (gameFrame.hasAttribute("src")) {
-      gameFrame.removeAttribute("src");
-    }
-
-    return;
-  }
-
-  if (!gameFrame.hasAttribute("src")) {
-    gameFrame.src = gameFrame.dataset.src;
-  }
 
   // 기기 종류 판별
   const deviceType = !touchLayout
