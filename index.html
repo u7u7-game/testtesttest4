@@ -220,9 +220,69 @@ html[data-tablet-blocked="true"] #tablet-block-notice {
      PC 및 모바일 게임 실행
 ======================================== -->
 <script>
-  const initialGameFrame = document.getElementById("game-frame");
+/* ========================================
+   PC / 스마트폰 허용
+   태블릿 접속 차단
+======================================== */
 
-  initialGameFrame.src = initialGameFrame.dataset.src;
+(() => {
+  const frame = document.getElementById("game-frame");
+
+  const screenWidth = document.documentElement.clientWidth;
+  const screenHeight = document.documentElement.clientHeight;
+
+  const touchPrimary = window.matchMedia(
+    "(pointer: coarse)"
+  ).matches;
+
+  const touchWithoutMouse =
+    navigator.maxTouchPoints > 0 &&
+    !window.matchMedia("(any-pointer: fine)").matches;
+
+  const touchLayout = touchPrimary || touchWithoutMouse;
+
+  const isTablet =
+    touchLayout &&
+    Math.min(screenWidth, screenHeight) > 600;
+
+  if (!isTablet) {
+    // 기존 PC 및 스마트폰 게임 실행 방식 유지
+    document.documentElement.dataset.tabletBlocked = "false";
+    frame.src = frame.dataset.src;
+    return;
+  }
+
+  // 태블릿에서는 게임 파일 자체를 불러오지 않음
+  document.documentElement.dataset.tabletBlocked = "true";
+
+  let notice = document.getElementById("tablet-block-notice");
+
+  if (!notice) {
+    notice = document.createElement("div");
+    notice.id = "tablet-block-notice";
+    document.body.appendChild(notice);
+  }
+
+  notice.textContent =
+    "지원하지 않는 기기입니다.\n" +
+    "이 게임은 PC 및 스마트폰 세로 화면에서만 플레이할 수 있습니다.";
+
+  notice.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #080808;
+    color: #ffffff;
+    font: 18px/1.8 sans-serif;
+    text-align: center;
+    white-space: pre-line;
+  `;
+})();
 </script>
 
 
