@@ -84,100 +84,15 @@
   ></iframe>
 </div>
 
-
 <!-- ========================================
-     PC 전용 게임 접속 안내
+     PC 및 모바일 게임 실행
 ======================================== -->
 
-<div id="pc-only-notice" hidden>
-  <div class="pc-only-icon">🖥️</div>
-  <h1>PC 전용 게임</h1>
-  <p>
-    본 게임은 PC 환경에서만 플레이할 수 있습니다.
-  </p>
-  <p>
-    데스크톱 또는 노트북에서<br>
-    다시 접속해 주세요.
-  </p>
-</div>
-
-<style>
-  #pc-only-notice[hidden] {
-    display: none !important;
-  }
-
-  #pc-only-notice {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483647;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    box-sizing: border-box;
-    padding: 24px;
-
-    background: #080808;
-    color: #ffffff;
-
-    font-family: "Malgun Gothic", Arial, sans-serif;
-    text-align: center;
-  }
-
-  .pc-only-icon {
-    font-size: 46px;
-    margin-bottom: 20px;
-  }
-
-  #pc-only-notice h1 {
-    margin: 0 0 18px;
-    font-size: 24px;
-  }
-
-  #pc-only-notice p {
-    margin: 6px 0;
-    font-size: 15px;
-    line-height: 1.8;
-    color: #bbbbbb;
-  }
-</style>
-
 <script>
-  /* 스마트폰 및 태블릿 판별 */
-  const pcOnlyUserAgent = navigator.userAgent;
+  const initialGameFrame = document.getElementById("game-frame");
 
-  const pcOnlyMobile =
-    /Android|iPhone|iPad|iPod|Mobile|Tablet|Kindle|Silk/i
-      .test(pcOnlyUserAgent);
-
-  /* 데스크톱 사이트 요청 상태의 iPadOS 판별 */
-  const pcOnlyIPad =
-    navigator.platform === "MacIntel" &&
-    navigator.maxTouchPoints > 1;
-
-  const pcOnlyBlocked = pcOnlyMobile || pcOnlyIPad;
-
-  const pcOnlyStage =
-    document.getElementById("game-stage");
-
-  const pcOnlyFrame =
-    document.getElementById("game-frame");
-
-  if (pcOnlyBlocked) {
-    /* 스마트폰·태블릿에서는 게임을 실행하지 않음 */
-    pcOnlyStage.style.display = "none";
-
-    document.getElementById(
-      "pc-only-notice"
-    ).hidden = false;
-  } else {
-    /* PC에서는 기존 게임 그대로 실행 */
-    pcOnlyFrame.src = pcOnlyFrame.dataset.src;
-  }
+  initialGameFrame.src = initialGameFrame.dataset.src;
 </script>
-
 
 <script>
 /* ========================================
