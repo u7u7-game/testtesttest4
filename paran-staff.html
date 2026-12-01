@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파란고등학교 | 공식 홈페이지</title>
+
+  <style>
+
+    
+/* 파란고 홈페이지 전체 텍스트 선택 방지 */
+* {
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 클릭 시 노란색 포커스 테두리 제거 */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* 이미지 및 링크 드래그 방지 */
+img,
+a {
+  -webkit-user-drag: none;
+}
+
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", Arial, sans-serif;
+      background: #f3f6f9;
+      color: #253449;
+    }
+
+    .site-top {
+      background: #203a59;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 9px 20px;
+      text-align: right;
+    }
+
+    /* =================================
+   파란고등학교 클릭 시 포커스 테두리 제거
+================================= */
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus,
+a:focus-visible,
+a:active,
+button:focus,
+button:focus-visible,
+button:active {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+    .site-header {
+      background: white;
+      border-bottom: 1px solid #dce4eb;
+    }
+
+    .site-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 22px;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 25px 0;
+    }
+
+    .school-symbol {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #28527d;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      font-weight: bold;
+    }
+
+    .school-brand h1 {
+      margin: 0 0 5px;
+      font-size: 26px;
+    }
+
+    .school-brand p {
+      margin: 0;
+      font-size: 11px;
+      color: #8793a1;
+      letter-spacing: 2px;
+    }
+
+    .main-nav {
+      background: #2d527c;
+    }
+
+    .main-nav .site-inner {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 16px 24px;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .main-nav a:hover {
+      background: #183b61;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #284f77, #78a6c7);
+      color: white;
+      padding: 65px 25px;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin: 0 0 14px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.8;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .main-content {
+  width: 100%;
+  max-width: none;
+
+  margin: 26px 0 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    .school-card {
+      background: white;
+      border: 1px solid #dfe6ed;
+      border-radius: 6px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+
+    .school-card h3 {
+      font-size: 18px;
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #2d527c;
+    }
+
+    .school-card p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #536174;
+    }
+
+    .notice-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #edf0f3;
+      font-size: 13px;
+    }
+
+    .notice-item a {
+      color: #344b65;
+      text-decoration: none;
+    }
+
+    .notice-item a:hover {
+      text-decoration: underline;
+    }
+
+    .notice-item time {
+      color: #9aa5b1;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .empty-photo {
+      padding: 45px 10px;
+      background: #f0f4f8;
+      border: 1px dashed #c8d5e1;
+      text-align: center;
+      color: #8b9bab;
+      font-size: 13px;
+      border-radius: 5px;
+    }
+
+    .site-footer {
+      background: #203a59;
+      color: #c5d2df;
+      padding: 27px 22px;
+      margin-top: 40px;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 680px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-nav a {
+        padding: 13px 14px;
+        font-size: 12px;
+      }
+
+      .hero h2 {
+        font-size: 23px;
+      }
+    }
+
+
+/* =================================
+   파란고등학교 홈페이지 전체 여백
+================================= */
+
+html {
+  background: #eef2f6;
+}
+
+body {
+  padding: 24px clamp(16px, 4vw, 60px) 32px;
+  background: #eef2f6;
+}
+
+/* 작은 화면에서는 여백 줄이기 */
+
+@media (max-width: 700px) {
+  body {
+    padding: 10px 12px 20px;
+  }
+}
+
+/* =================================
+   파란고등학교 공식 로고
+================================= */
+
+.school-brand {
+  padding: 18px 0;
+}
+
+.school-logo {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 모바일 로고 */
+
+@media (max-width: 700px) {
+  .school-logo {
+    width: 250px;
+  }
+}
+
+/* =================================
+   파란고등학교 메인 전경사진
+================================= */
+
+.hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 39, 65, 0.65) 0%,
+      rgba(18, 39, 65, 0.15) 100%
+    ),
+    url("images/school.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  min-height: 330px;
+
+  display: flex;
+  align-items: center;
+}
+
+.hero .site-inner {
+  width: 100%;
+}
+
+/* 모바일 배너 */
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 230px;
+  }
+}
+
+/* =================================
+   파란고등학교 상단 헤더 리디자인
+================================= */
+
+/* 헤더 전체 */
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e0e6ed;
+}
+
+/* 로고 + 메뉴를 한 줄로 */
+
+.site-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  min-height: 88px;
+
+  padding-left: 12px;
+  padding-right: 22px;
+}
+
+/* 왼쪽 로고 영역 */
+
+.site-header .school-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  align-self: stretch;
+  flex: 0 0 auto;
+
+  padding: 0;
+  margin: 0;
+
+  text-decoration: none;
+}
+
+/* 가로형 학교 로고 */
+
+.site-header .school-logo {
+  display: block;
+
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* 오른쪽 메뉴 영역 */
+
+.site-header .main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex: 1;
+  gap: 6px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+}
+
+/* 메뉴 글씨 */
+
+.site-header .main-nav a {
+  display: block;
+
+  padding: 8px 13px;
+
+  color: #283f58;
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  background: transparent;
+  transition: color 0.2s;
+}
+
+/* 메뉴에 마우스를 올렸을 때 */
+
+.site-header .main-nav a:hover {
+  color: #397bb0;
+  background: transparent;
+}
+
+/* =================================
+   좁은 화면 대응
+================================= */
+
+@media (max-width: 700px) {
+
+  .site-header-row {
+    flex-wrap: wrap;
+    gap: 0;
+
+    padding-top: 14px;
+    padding-bottom: 0;
+  }
+
+  .site-header .school-logo {
+    width: 180px;
+  }
+
+  .site-header .main-nav {
+    width: 100%;
+    flex: 0 0 100%;
+
+    justify-content: space-between;
+
+    margin-top: 12px;
+    margin-left: 0;
+
+    border-top: 1px solid #edf0f3;
+  }
+
+  .site-header .main-nav a {
+    flex: 1;
+    padding: 13px 5px;
+
+    font-size: 12px;
+    text-align: center;
+  }
+
+}
+
+/* =================================
+   학교 홈페이지 드롭다운 메뉴
+================================= */
+
+/* 메뉴가 전경사진 위에 표시되도록 */
+.site-header {
+  position: relative;
+  z-index: 20;
+}
+
+.site-header .main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  overflow: visible;
+}
+
+/* 각 큰 메뉴 */
+.site-header .main-nav .nav-item {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* 큰 메뉴 글씨 */
+.site-header .main-nav .nav-main-label {
+  display: block;
+  padding: 12px 11px;
+
+  color: #283f58;
+  font-size: 16px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: color 0.2s;
+}
+
+/* 큰 메뉴 호버 */
+.site-header .main-nav .nav-item:hover > .nav-main-label {
+  color: #3479b1;
+}
+
+/* 드롭다운 기본 상태 */
+.site-header .main-nav .sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  min-width: 165px;
+  padding: 7px 0;
+
+  background: #ffffff;
+  border: 1px solid #dce4eb;
+  border-top: 3px solid #3479b1;
+
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(5px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0.18s;
+
+  z-index: 100;
+}
+
+/* 마우스를 올리면 펼쳐지기 */
+.site-header .main-nav .nav-item:hover .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* 하위 메뉴 글씨 */
+.site-header .main-nav .sub-menu a {
+  display: block;
+
+  padding: 11px 18px;
+
+  color: #34465d;
+  font-size: 14px;
+  font-weight: 400;
+
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+
+  background: #ffffff;
+  border: none;
+}
+
+/* 하위 메뉴 호버 */
+.site-header .main-nav .sub-menu a:hover,
+.site-header .main-nav .sub-menu a:focus-visible {
+  color: #245b8b;
+  background: #eef4fa;
+}
+
+/* 마지막 메뉴는 오른쪽으로 정렬 */
+.site-header .main-nav .nav-item:last-child .sub-menu {
+  left: auto;
+  right: 0;
+}
+
+/* =================================
+   파란고등학교 상단 메뉴 모바일 반응형
+================================= */
+
+@media (max-width: 700px) {
+
+  /* 모바일에서는 메뉴를 2열로 정렬 */
+  .site-header .main-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+
+    width: 100%;
+    padding: 10px 0 13px;
+
+    align-items: stretch;
+    justify-content: initial;
+  }
+
+  .site-header .main-nav .nav-item {
+    min-width: 0;
+    text-align: center;
+  }
+
+  /* 상단 메뉴 버튼 */
+  .site-header .main-nav .nav-main-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 6px;
+
+    border-radius: 5px;
+    background: #f0f5fa;
+
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  /* 학교소개는 한 줄 전체 사용 */
+  .site-header .main-nav .nav-item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* 교육목표·교직원소개를 항상 표시 */
+  .site-header .main-nav .nav-item:first-child .sub-menu {
+    position: static;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    min-width: 0;
+    padding: 7px 0 2px;
+
+    border: 0;
+    box-shadow: none;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: none;
+    transition: none;
+  }
+
+  /* 학교소개 하위 메뉴 터치 영역 */
+  .site-header .main-nav .nav-item:first-child .sub-menu a,
+  .site-header .main-nav .nav-item:first-child .sub-menu span {
+    flex: 1 1 70px;
+    min-width: 0;
+
+    padding: 11px 6px;
+
+    border-radius: 5px;
+    background: #f7f9fc;
+
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  /* 나머지 클릭 불가 메뉴의 드롭다운은 모바일에서 숨김 */
+  .site-header .main-nav .nav-item:not(:first-child) .sub-menu {
+    display: none;
+  }
+}
+
+/* 클릭 불가능한 메뉴도 기존 디자인 유지 */
+
+.site-header .main-nav .sub-menu span {
+  display: block;
+
+  padding: 11px 18px;
+
+  color: #34465d;
+  font-size: 14px;
+  font-weight: 400;
+
+  text-align: left;
+  white-space: nowrap;
+
+  background: #ffffff;
+  cursor: default;
+}
+
+/* 클릭 불가능한 소메뉴 호버 */
+
+.site-header .main-nav .sub-menu span:hover {
+  background: #f5f7fa;
+}
+
+/* 클릭 불가능한 대메뉴 */
+
+.site-header .main-nav .nav-item:not(:first-child) .nav-main-label {
+  cursor: default;
+}
+
+/* 상단 헤더 가로 간격 조정 */
+
+.site-header .site-header-row {
+  max-width: none;
+
+  margin-left: 0;
+  margin-right: 0;
+
+  padding-left: 20px;
+  padding-right: 22px;
+
+  box-sizing: border-box;
+}
+
+/* =================================
+   학교 메인 사진 슬라이드
+================================= */
+
+.ph-showcase {
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+.ph-slider-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 500px);
+
+  overflow: hidden;
+  border-radius: 15px;
+
+  background: #23466b;
+}
+
+/* 개별 슬라이드 */
+
+.ph-slide {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.4s ease;
+}
+
+.ph-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 사진 */
+
+.ph-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 글씨가 잘 보이도록 어두운 그라데이션 */
+
+.ph-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(13, 34, 58, 0.72) 0%,
+    rgba(13, 34, 58, 0.12) 100%
+  );
+}
+
+/* 사진 위 문구 */
+
+.ph-slider-caption {
+  position: absolute;
+  z-index: 2;
+
+  left: 9%;
+  bottom: 22%;
+
+  max-width: 75%;
+  color: #ffffff;
+}
+
+.ph-slider-caption span {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #c5def2;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.ph-slider-caption h2 {
+  margin: 0 0 14px;
+
+  color: #ffffff;
+  font-size: clamp(23px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ph-slider-caption p {
+  margin: 0;
+
+  color: #f0f4f9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* 좌우 화살표 */
+
+.ph-slider-arrow {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  min-width: 42px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: none !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+
+  border-radius: 3px;
+
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 마우스 호버, 클릭, 포커스 상태의 외곽선 제거 */
+.ph-slider-arrow:hover,
+.ph-slider-arrow:active,
+.ph-slider-arrow:focus,
+.ph-slider-arrow:focus-visible {
+  border: none !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 기존 마우스 호버 배경색 유지 */
+.ph-slider-arrow:hover {
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.ph-prev {
+  left: 10px;
+}
+
+.ph-next {
+  right: 10px;
+}
+
+
+
+/* 아래 동그라미 */
+
+.ph-slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.ph-slider-dots .ph-dot {
+  display: block;
+
+  width: 10px;
+  min-width: 10px;
+  height: 10px;
+  min-height: 10px;
+
+  padding: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: none !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+
+  border-radius: 50%;
+
+  background: #b9c7d6;
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 마우스 호버, 클릭, 포커스 테두리 제거 */
+.ph-slider-dots .ph-dot:hover,
+.ph-slider-dots .ph-dot:active,
+.ph-slider-dots .ph-dot:focus,
+.ph-slider-dots .ph-dot:focus-visible {
+  border: none !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 현재 선택된 사진 표시 */
+.ph-slider-dots .ph-dot.is-active {
+  background: #2d6fa9;
+}
+
+
+
+/* =================================
+   하단 게시판 2개
+================================= */
+
+.ph-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 24px;
+  width: 100%;
+  margin: 0 0 40px;
+}
+
+/* 게시판 개별 영역 */
+
+.ph-board {
+  min-width: 0;
+  min-height: 230px;
+
+  background: #ffffff;
+  border: 1px solid #e0e7ee;
+  border-radius: 5px;
+
+  overflow: hidden;
+}
+
+/* 게시판 제목 */
+
+.ph-board-header {
+  padding: 22px 24px 16px;
+
+  border-bottom: 1px solid #e8edf2;
+}
+
+.ph-board-header h2 {
+  margin: 0;
+
+  color: #253d58;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 게시판 빈 내용 영역 */
+
+.ph-board-content {
+  min-height: 155px;
+  background: #ffffff;
+}
+
+
+/* =================================
+   좁은 화면 대응
+================================= */
+
+@media (max-width: 700px) {
+
+  .ph-slider-viewport {
+    height: 320px;
+  }
+
+  .ph-slider-caption {
+    left: 12%;
+    bottom: 18%;
+    max-width: 78%;
+  }
+
+  .ph-slider-caption h2 {
+    font-size: 22px;
+  }
+
+  .ph-slider-caption p {
+    font-size: 12px;
+  }
+
+  .ph-slider-arrow {
+    width: 30px;
+    min-width: 30px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .ph-boards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ph-board {
+    min-height: 180px;
+  }
+
+}
+
+/* =================================
+   메인 게시판 글 목록
+================================= */
+
+/* 게시판 내용 여백 */
+
+.ph-board-content {
+  padding: 8px 24px 18px;
+  box-sizing: border-box;
+}
+
+/* 게시글 목록 */
+
+.ph-board-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 개별 게시글 */
+
+.ph-board-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #edf0f3;
+
+  color: #48586c;
+  font-size: 14px;
+  font-weight: 400;
+
+  cursor: default;
+}
+
+/* 마지막 글은 구분선 제거 */
+
+.ph-board-list li:last-child {
+  border-bottom: none;
+}
+
+/* 제목 앞 작은 점 */
+
+.ph-board-list li::before {
+  content: "";
+  display: block;
+
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #7195bb;
+}
+
+/* 제목이 길면 말줄임표 */
+
+.ph-board-list li span {
+  display: block;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 좁은 화면 대응 */
+
+@media (max-width: 700px) {
+
+  .ph-board-content {
+    padding: 8px 16px 16px;
+  }
+
+  .ph-board-list li {
+    font-size: 13px;
+  }
+
+}
+
+/* =================================
+   파란고등학교 하단 푸터
+================================= */
+
+.ph-footer {
+  width: 100%;
+  margin-top: 35px;
+  padding: 32px 0 22px;
+
+  background: #edf1f5;
+  border-top: 1px solid #d4dde7;
+
+  box-sizing: border-box;
+}
+
+/* 푸터 내부 */
+
+.ph-footer-inner {
+  width: 100%;
+  max-width: none;
+
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+/* 학교 이름 */
+
+.ph-footer-school {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  margin-bottom: 18px;
+
+  text-align: center;
+}
+
+.ph-footer-school strong {
+  color: #253e59;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ph-footer-school span {
+  color: #8292a3;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* 학교 정보 */
+
+.ph-footer-info {
+  padding: 16px 0;
+
+  border-top: 1px solid #d5dee7;
+}
+
+.ph-footer-info p {
+  margin: 0 0 9px;
+
+  color: #536274;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ph-footer-info p:last-child {
+  margin-bottom: 0;
+}
+
+/* 정보 사이 구분선 */
+
+.ph-footer-separator {
+  margin: 0 12px;
+  color: #a3afbd;
+}
+
+/* 저작권 표시 */
+
+.ph-footer-copyright {
+  padding-top: 20px;
+  padding-bottom: 15px;
+}
+
+/* 좁은 화면 대응 */
+
+@media (max-width: 700px) {
+
+  .ph-footer {
+    padding: 25px 0 20px;
+  }
+
+  .ph-footer-inner {
+    padding: 0 16px;
+  }
+
+  .ph-footer-school strong {
+    font-size: 18px;
+  }
+
+  .ph-footer-info p {
+    font-size: 12px;
+  }
+
+}
+
+/* =================================
+   파란고등학교 푸터 디자인 변경
+   파란색 배경 + 가운데 정렬
+================================= */
+
+.ph-footer {
+  background: #203a59;
+  border-top: none;
+
+  padding: 34px 0 25px;
+}
+
+/* 전체 가운데 정렬 */
+
+.ph-footer-inner {
+  text-align: center;
+}
+
+/* 학교 이름 가운데 정렬 */
+
+.ph-footer-school {
+  justify-content: center;
+}
+
+/* 학교 이름 */
+
+.ph-footer-school strong {
+  color: #ffffff;
+}
+
+/* 영문 학교명 */
+
+.ph-footer-school span {
+  color: #c4d4e5;
+}
+
+/* 학교 정보 구분선 */
+
+.ph-footer-info {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 주소, 전화번호 등 */
+
+.ph-footer-info p {
+  color: #e2eaf3;
+  text-align: center;
+}
+
+/* 개인정보 보호책임자 구분선 */
+
+.ph-footer-separator {
+  color: #a0b9d2;
+}
+
+/* 저작권 문구 */
+
+.ph-footer-copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #9db3cb;
+  text-align: center;
+
+}
+
+/* =================================
+   푸터 높이 및 중앙 정렬 조정
+================================= */
+
+/* 파란색 푸터 전체 높이 */
+.ph-footer {
+  padding: 0 0 12px;
+}
+
+/* 구분선 위 학교 이름 영역 */
+.ph-footer-school {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 75px;
+  margin-bottom: 0;
+  gap: 5px;
+
+  text-align: center;
+}
+
+/* 구분선 아래 학교 정보 영역 */
+.ph-footer-info {
+  padding: 10px 0;
+}
+
+/* 학교 정보 줄 간격 */
+.ph-footer-info p {
+  margin-bottom: 5px;
+}
+
+/* 맨 아래 저작권 영역 */
+.ph-footer-copyright {
+  padding-top: 10px;
+}
+
+/* 구분선은 고정하고 글씨만 아래로 이동 */
+
+.ph-footer-copyright span {
+  display: inline-block;
+  transform: translateY(3px);
+}
+
+/* =================================
+   교육목표 페이지 전체
+================================= */
+
+.ph-goals-main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 페이지 제목 */
+
+.ph-goals-heading {
+  padding: 50px 7% 50px;
+  background: linear-gradient(120deg, #24476c, #507ea7);
+  color: #ffffff;
+}
+
+.ph-goals-breadcrumb {
+  margin-bottom: 35px;
+  font-size: 12px;
+  color: #dbe7f3;
+}
+
+.ph-goals-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ph-goals-eng {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #cfdfef;
+}
+
+.ph-goals-heading h1 {
+  margin: 12px 0 18px;
+  font-size: 38px;
+  color: #ffffff;
+}
+
+.ph-goals-heading > p:last-child {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f0f5fa;
+}
+
+
+/* =================================
+   학교 교육 비전
+================================= */
+
+.ph-goals-intro {
+  margin: 30px 0;
+  padding: 48px 6%;
+
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.ph-goals-label {
+  color: #3676ab;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ph-goals-intro h2 {
+  margin: 18px 0 30px;
+
+  color: #234565;
+  font-size: 29px;
+  line-height: 1.5;
+}
+
+.ph-goals-intro p {
+  margin: 0 0 17px;
+
+  color: #566579;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.ph-goals-intro p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =================================
+   세 가지 교육목표
+================================= */
+
+.ph-goals-values {
+  margin: 50px 0;
+}
+
+.ph-goals-section-title {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.ph-goals-section-title h2 {
+  margin-top: 12px;
+
+  color: #234565;
+  font-size: 25px;
+}
+
+.ph-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ph-goals-card {
+  padding: 30px 23px;
+
+  background: #ffffff;
+  border: 1px solid #e0e7ee;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.ph-goals-number {
+  color: #4b8cbf;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.ph-goals-card h3 {
+  margin: 18px 0 10px;
+
+  color: #24476c;
+  font-size: 21px;
+}
+
+.ph-goals-keyword {
+  color: #4e84ad !important;
+  font-weight: 600;
+}
+
+.ph-goals-card p {
+  color: #5b6b7c;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* =================================
+   하단 슬로건
+================================= */
+
+.ph-goals-slogan {
+  padding: 48px 20px;
+  margin-bottom: 35px;
+
+  background: #e4edf6;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.ph-goals-slogan h2 {
+  margin: 0 0 20px;
+  color: #24476c;
+  font-size: 25px;
+}
+
+.ph-goals-slogan p {
+  color: #546b80;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ph-goals-slogan strong {
+  display: block;
+  margin-top: 25px;
+
+  color: #3975a4;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+
+/* =================================
+   좁은 화면 대응
+================================= */
+
+@media (max-width: 700px) {
+
+  .ph-goals-heading {
+    padding: 30px 22px 42px;
+  }
+
+  .ph-goals-heading h1 {
+    font-size: 30px;
+  }
+
+  .ph-goals-intro {
+    padding: 32px 22px;
+  }
+
+  .ph-goals-intro h2 {
+    font-size: 24px;
+  }
+
+  .ph-goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ph-goals-slogan h2 {
+    font-size: 21px;
+  }
+}
+
+/* 현재 선택된 하위 메뉴 표시 */
+
+.site-header .main-nav .sub-menu a[aria-current="page"] {
+  color: #245b8b;
+  background: #e7f0fa;
+  font-weight: 700;
+}
+
+/* =================================
+   교직원소개 임시 페이지
+================================= */
+
+.ph-staff-content {
+  margin: 30px 0 45px;
+  padding: 45px 6%;
+
+  background: #ffffff;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.ph-staff-content h2 {
+  margin: 15px 0 20px;
+
+  color: #24476c;
+  font-size: 27px;
+}
+
+.ph-staff-content p {
+  color: #566579;
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* 임시 안내 영역 */
+
+.ph-staff-placeholder {
+  margin-top: 30px;
+  padding: 55px 20px;
+
+  background: #f3f7fb;
+  border: 1px solid #e2eaf2;
+  border-radius: 8px;
+
+  color: #7a8b9c;
+  font-size: 14px;
+}
+
+/* =================================
+   교직원소개 조직도
+================================= */
+
+.ph-staff-org-wrap {
+  margin-top: 34px;
+  text-align: left;
+}
+
+.ph-staff-org-title {
+  margin: 0 0 24px;
+
+  color: #24476c;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 전체 조직도 영역 */
+.ph-staff-org {
+  padding: 18px 10px 8px;
+}
+
+/* 상단 / 중단 박스 정렬 */
+.ph-org-top,
+.ph-org-middle {
+  display: flex;
+  justify-content: center;
+}
+
+/* 공통 박스 */
+.ph-org-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 170px;
+  padding: 16px 20px;
+
+  background: #ffffff;
+  border: 2px solid #9fb7cf;
+  border-radius: 12px;
+
+  color: #24476c;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 최상단 박스 */
+.ph-org-main-box {
+  min-width: 180px;
+  border-color: #3f78a8;
+  background: #eef5fb;
+}
+
+/* 중간 박스 */
+.ph-org-middle {
+  position: relative;
+  margin: 26px 0 62px;
+}
+
+.ph-org-middle::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: 50%;
+
+  width: 2px;
+  height: 26px;
+
+  background: #c7d5e2;
+  transform: translateX(-50%);
+}
+
+.ph-org-middle::after {
+  content: "";
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+
+  width: 2px;
+  height: 30px;
+
+  background: #c7d5e2;
+  transform: translateX(-50%);
+}
+
+.ph-org-sub-box {
+  min-width: 180px;
+  border-color: #b5c6d7;
+  background: #f8fbfe;
+}
+
+/* 하단 4개 카드 */
+.ph-org-grid {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* 가운데 연결 가로선 */
+.ph-org-grid::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 12.5%;
+  right: 12.5%;
+
+  height: 2px;
+  background: #c7d5e2;
+}
+
+/* 각 카드 */
+.ph-org-card {
+  position: relative;
+
+  min-height: 132px;
+  padding: 20px 16px;
+
+  background: #ffffff;
+  border: 1px solid #d8e1ea;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(36, 71, 108, 0.05);
+
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 각 카드 위로 내려오는 세로선 */
+.ph-org-card::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+
+  width: 2px;
+  height: 30px;
+
+  background: #c7d5e2;
+  transform: translateX(-50%);
+}
+
+.ph-org-card strong {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #24476c;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ph-org-card p {
+  margin: 0;
+
+  color: #5f7082;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 반응형 */
+@media (max-width: 980px) {
+  .ph-org-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 42px;
+  }
+
+  .ph-org-grid::before {
+    left: 25%;
+    right: 25%;
+  }
+}
+
+@media (max-width: 640px) {
+  .ph-org-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ph-org-grid::before {
+    display: none;
+  }
+
+  .ph-org-card::before {
+    display: none;
+  }
+
+  .ph-org-middle {
+    margin-bottom: 24px;
+  }
+
+  .ph-org-middle::after {
+    display: none;
+  }
+}
+
+/* =================================
+   파란고등학교 교직원 조직도
+================================= */
+
+.ps-chart {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.ps-chart-title {
+  margin: 0 0 38px;
+
+  color: #24476c;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+
+/* =================================
+   교장 / 교감
+================================= */
+
+.ps-leaders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 둥근 조직 박스 */
+
+.ps-leader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 130px;
+  height: 130px;
+
+  border: 6px solid #3675a2;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+/* 직책 */
+
+.ps-leader strong {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #24476c;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* 이름 */
+
+.ps-leader span {
+  color: #536a80;
+  font-size: 14px;
+}
+
+/* 교감 */
+
+.ps-vice {
+  border-color: #829caf;
+  background: #f8fbfe;
+}
+
+/* 세로 연결선 */
+
+.ps-line {
+  width: 2px;
+  height: 34px;
+
+  background: #b6c6d5;
+}
+
+/* 부서별 조직 표시 */
+
+.ps-branch-label {
+  padding: 12px 38px;
+
+  border-radius: 6px;
+  background: #24476c;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+/* =================================
+   부서별 카드
+================================= */
+
+.ps-dept-grid {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  gap: 18px;
+  margin-top: 58px;
+  padding-top: 42px;
+}
+
+/* 위쪽 중앙 연결선 */
+
+.ps-dept-grid::before {
+  content: "";
+
+  position: absolute;
+  top: -34px;
+  left: 50%;
+
+  width: 2px;
+  height: 34px;
+
+  background: #b6c6d5;
+
+  transform: translateX(-50%);
+}
+
+
+.ps-dept-grid::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+
+  height: 2px;
+  background: #b6c6d5;
+}
+
+
+/* 부서 카드 */
+
+.ps-dept-card {
+  position: relative;
+  min-width: 0;
+
+  background: #ffffff;
+  border: 1px solid #d6e0e9;
+  border-radius: 8px;
+
+  overflow: hidden;
+  text-align: left;
+
+  box-sizing: border-box;
+}
+
+.ps-dept-card::before {
+  content: "";
+
+  position: absolute;
+  top: -42px;
+  left: 50%;
+
+  width: 2px;
+  height: 42px;
+
+  background: #b6c6d5;
+
+  transform: translateX(-50%);
+}
+
+
+/* 부서 제목 */
+
+.ps-dept-card h4 {
+  margin: 0;
+  padding: 15px 8px;
+
+  background: #e8edf2;
+
+  color: #24476c;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+
+  border-bottom: 1px solid #d6e0e9;
+}
+
+/* 선생님 목록 */
+
+.ps-dept-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+}
+
+/* 선생님 한 줄 */
+
+.ps-dept-card li {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+  padding: 9px 2px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+/* 마지막 줄 구분선 제거 */
+
+.ps-dept-card li:last-child {
+  border-bottom: none;
+}
+
+/* 담당 과목 또는 업무 */
+
+.ps-dept-card li span {
+  color: #6b7b8b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 선생님 이름 */
+
+.ps-dept-card li strong {
+  color: #344b62;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =================================
+   화면 크기별 배치
+================================= */
+
+/* 일반적인 학교 홈페이지 창 */
+
+@media (max-width: 1100px) {
+  .ps-dept-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 좁은 화면 */
+
+@media (max-width: 750px) {
+  .ps-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 모바일 */
+
+@media (max-width: 500px) {
+  .ps-dept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ps-leader {
+    width: 115px;
+    height: 115px;
+  }
+}
+
+/* =================================
+   조직도 연결선 수정
+================================= */
+
+/* 부서 카드 전체 영역 */
+.ps-dept-grid {
+  margin-top: 58px;
+  padding-top: 42px;
+}
+
+/* 부서별 조직에서 가로선까지 내려오는 세로선 */
+.ps-dept-grid::before {
+  content: "";
+  position: absolute;
+
+  top: -58px;
+  left: 50%;
+
+  width: 2px;
+  height: 58px;
+
+  background: #b6c6d5;
+  transform: translateX(-50%);
+}
+
+/* 첫 번째 줄의 부서들을 연결하는 가로선 */
+.ps-dept-grid::after {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: calc(10% - 7.2px);
+  right: calc(10% - 7.2px);
+
+  height: 2px;
+  background: #b6c6d5;
+}
+
+/* 카드 바깥으로 연결선이 보이도록 수정 */
+.ps-dept-card {
+  position: relative;
+  overflow: visible;
+}
+
+/* 카드 제목의 둥근 모서리 유지 */
+.ps-dept-card h4 {
+  border-radius: 7px 7px 0 0;
+}
+
+/* 기존 카드 연결선 초기화 */
+.ps-dept-card::before {
+  content: none;
+}
+
+/* 첫 번째 줄의 카드 5개에 세로선 연결 */
+.ps-dept-card:nth-child(-n+5)::before {
+  content: "";
+  position: absolute;
+
+  top: -42px;
+  left: 50%;
+
+  width: 2px;
+  height: 42px;
+
+  background: #b6c6d5;
+  transform: translateX(-50%);
+}
+
+/* 화면이 좁아져 3열로 바뀌었을 때 */
+@media (max-width: 1100px) {
+  .ps-dept-grid::after {
+    left: calc(16.6667% - 6px);
+    right: calc(16.6667% - 6px);
+  }
+
+  .ps-dept-card:nth-child(n+4)::before {
+    content: none;
+  }
+}
+
+/* 2열일 때 */
+@media (max-width: 750px) {
+  .ps-dept-grid::after {
+    left: calc(25% - 4.5px);
+    right: calc(25% - 4.5px);
+  }
+
+  .ps-dept-card:nth-child(n+3)::before {
+    content: none;
+  }
+}
+
+/* 1열일 때 */
+@media (max-width: 500px) {
+  .ps-dept-grid::after {
+    display: none;
+  }
+
+  .ps-dept-grid::before {
+    height: 100px;
+  }
+
+  .ps-dept-card:nth-child(-n+5)::before {
+    display: none;
+  }
+}
+
+  </style>
+
+
+<link rel="stylesheet" href="https://unpkg.com/xp.css">
+
+</head>
+
+<body>
+
+ <!-- =================================
+     학교 홈페이지 상단 헤더
+================================= -->
+
+<header class="site-header">
+
+  <div class="site-inner site-header-row">
+
+    <!-- 왼쪽 학교 로고 -->
+    <a href="./paran-high.html"
+   class="school-brand">
+
+      <img
+        src="images/paran.png"
+        alt="파란고등학교"
+        class="school-logo"
+      >
+
+    </a>
+
+    <!-- 오른쪽 메뉴 -->
+ <!-- 학교 홈페이지 상단 메뉴 -->
+<nav class="main-nav" aria-label="학교 홈페이지 메뉴">
+
+  <!-- 학교소개 : 클릭 가능 -->
+  <div class="nav-item">
+
+    <a href="./paran-goals.html" class="nav-main-label">
+  학교소개
+</a>
+
+    <div class="sub-menu">
+      <a href="./paran-goals.html">교육목표</a>
+      <a href="./paran-staff.html" aria-current="page">교직원소개</a>
+      <span>오시는길</span>
+    </div>
+
+  </div>
+
+  <!-- 교육과정 : 클릭 불가 -->
+  <div class="nav-item">
+
+    <span class="nav-main-label">교육과정</span>
+
+    <div class="sub-menu">
+      <span>교육활동</span>
+      <span>창의체험</span>
+    </div>
+
+  </div>
+
+  <!-- 입학안내 : 클릭 불가 -->
+  <div class="nav-item">
+
+    <span class="nav-main-label">입학안내</span>
+
+    <div class="sub-menu">
+      <span>전형안내</span>
+      <span>모집요강</span>
+      <span>자주하는 질문</span>
+    </div>
+
+  </div>
+
+  <!-- 학교생활 : 클릭 불가 -->
+  <div class="nav-item">
+
+    <span class="nav-main-label">학교생활</span>
+
+    <div class="sub-menu">
+      <span>알림마당</span>
+      <span>학사일정</span>
+      <span>갤러리</span>
+    </div>
+
+  </div>
+
+  <!-- 후원안내 : 클릭 불가 -->
+  <div class="nav-item">
+
+    <span class="nav-main-label">후원안내</span>
+
+    <div class="sub-menu">
+      <span>후원안내</span>
+    </div>
+
+  </div>
+
+</nav>
+  </div>
+
+</header>
+
+<!-- =================================
+     파란고등학교 교직원소개 페이지
+================================= -->
+
+<main class="main-content ph-goals-main" id="school-staff">
+
+  <!-- 페이지 제목 배너 -->
+  <section class="ph-goals-heading">
+
+    <p class="ph-goals-eng">ABOUT PARAN HIGH SCHOOL</p>
+
+    <h1>교직원소개</h1>
+
+    <p>
+      학생 한 사람 한 사람의 성장을 함께하는 사람들
+    </p>
+
+  </section>
+
+
+  <!-- 교직원소개 임시 콘텐츠 -->
+  <section class="ph-staff-content">
+
+    <span class="ph-goals-label">OUR FACULTY</span>
+
+    <h2>교직원 안내</h2>
+
+    <p>
+      파란고등학교는 학생들의 개성과 가능성을 존중하며,<br>
+      배움과 성장을 함께하는 교육공동체를 지향합니다.
+    </p>
+
+    <!-- =================================
+     파란고등학교 교직원 조직도
+================================= -->
+
+<div class="ps-chart">
+
+  <h3 class="ps-chart-title">교직원 조직도</h3>
+
+  <!-- 교장 / 교감 -->
+  <div class="ps-leaders">
+
+    <div class="ps-leader ps-principal">
+      <strong>교장</strong>
+      <span>김태수</span>
+    </div>
+
+    <div class="ps-line"></div>
+
+    <div class="ps-leader ps-vice">
+      <strong>교감</strong>
+      <span>이덕배</span>
+    </div>
+
+    <div class="ps-line"></div>
+
+    <div class="ps-branch-label">
+      부서별 조직
+    </div>
+
+  </div>
+
+
+  <!-- =================================
+       각 부서별 교직원
+  ================================= -->
+
+  <div class="ps-dept-grid">
+
+    <!-- 교과운영부 -->
+    <div class="ps-dept-card">
+      <h4>교과운영부</h4>
+
+      <ul>
+        <li><span>국어</span><strong>이채원</strong></li>
+        <li><span>영어</span><strong>박선미</strong></li>
+        <li><span>수학</span><strong>정민철</strong></li>
+        <li><span>정보</span><strong>김태□</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 창의인성부 -->
+    <div class="ps-dept-card">
+      <h4>창의인성부</h4>
+
+      <ul>
+        <li><span>관계와 소통</span><strong>배주원</strong></li>
+        <li><span>관계와 소통</span><strong>강미선</strong></li>
+        <li><span>공동체 생활</span><strong>주영태</strong></li>
+        <li><span>학생자치부 관리</span><strong>고효선</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 창의체험부 -->
+    <div class="ps-dept-card">
+      <h4>창의체험부</h4>
+
+      <ul>
+        <li><span>현장체험 담당</span><strong>강민재</strong></li>
+        <li><span>현장체험 담당</span><strong>류정민</strong></li>
+        <li><span>자율탐구 담당</span><strong>오준우</strong></li>
+        <li><span>특성화 프로그램, 미술</span><strong>조은지</strong></li>
+        <li><span>특성화 프로그램, 음악</span><strong>안혜경</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 진로진학부 -->
+    <div class="ps-dept-card">
+      <h4>진로진학부</h4>
+
+      <ul>
+        <li><span>진로 상담</span><strong>정우진</strong></li>
+        <li><span>진학 상담</span><strong>조현우</strong></li>
+        <li><span>진학 상담</span><strong>문서현</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 평가관리부 -->
+    <div class="ps-dept-card">
+      <h4>평가관리부</h4>
+
+      <ul>
+        <li><span>성적 관리</span><strong>이도윤</strong></li>
+        <li><span>성적 관리</span><strong>서윤미</strong></li>
+        <li><span>학생 관리 기록</span><strong>도민철</strong></li>
+        <li><span>학생 관리 기록</span><strong>배다은</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 1학년담당부 -->
+    <div class="ps-dept-card">
+      <h4>1학년담당부</h4>
+
+      <ul>
+        <li><span>1-1</span><strong>박하윤</strong></li>
+        <li><span>1-2</span><strong>신예린</strong></li>
+        <li><span>1-3, 과학</span><strong>정동철</strong></li>
+        <li><span>1-4</span><strong>심준혁</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 2학년담당부 -->
+    <div class="ps-dept-card">
+      <h4>2학년담당부</h4>
+
+      <ul>
+        <li><span>2-1</span><strong>최미진</strong></li>
+        <li><span>2-2</span><strong>박희영</strong></li>
+        <li><span>2-3, 사회</span><strong>송은석</strong></li>
+        <li><span>2-4</span><strong>조미진</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 3학년담당부 -->
+    <div class="ps-dept-card">
+      <h4>3학년담당부</h4>
+
+      <ul>
+        <li><span>3-1, 윤리</span><strong>안미자</strong></li>
+        <li><span>3-2</span><strong>윤경숙</strong></li>
+        <li><span>3-3</span><strong>김진희</strong></li>
+        <li><span>3-4</span><strong>우태곤</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 생활안전부 -->
+    <div class="ps-dept-card">
+      <h4>생활안전부</h4>
+
+      <ul>
+        <li><span>생활지도, 체육</span><strong>윤천배</strong></li>
+        <li><span>안전교육</span><strong>김대건</strong></li>
+        <li><span>보건 담당</span><strong>심영옥</strong></li>
+      </ul>
+    </div>
+
+
+    <!-- 행정실 -->
+    <div class="ps-dept-card">
+      <h4>행정실</h4>
+
+      <ul>
+        <li><span>학교 행정</span><strong>이성규</strong></li>
+        <li><span>학교 행정</span><strong>윤영식</strong></li>
+        <li><span>학교시설 관리</span><strong>김수철</strong></li>
+        <li><span>학교시설 관리</span><strong>백윤식</strong></li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+  </section>
+
+</main>
+
+  <!-- =================================
+     파란고등학교 하단 공식 정보
+================================= -->
+
+<footer class="footer ph-footer">
+
+  <div class="ph-footer-inner">
+
+    <!-- 학교명 -->
+    <div class="ph-footer-school">
+      <strong>파란고등학교</strong>
+      <span>PARAN HIGH SCHOOL</span>
+    </div>
+
+    <!-- 학교 기본 정보 -->
+    <div class="ph-footer-info">
+
+      <p>주소 : 동양구 관효동 117-3</p>
+
+      <p>대표전화 : 02-438-7204</p>
+
+      <p>이메일 : office@paranhighschool.kr</p>
+
+      <p>
+        교장 : 김태수
+        <span class="ph-footer-separator">|</span>
+        개인정보 보호책임자 : 행정실장 이성규
+      </p>
+
+    </div>
+
+    <!-- 저작권 -->
+    <div class="ph-footer-copyright">
+  <span>
+    Copyright © 2005 Paran High School. All Rights Reserved.
+  </span>
+</div>
+
+  </div>
+
+</footer>
+
+<script>
+/* =================================
+   파란고등학교 사진 슬라이드
+================================= */
+
+(function () {
+
+  const slider = document.querySelector("[data-ph-slider]");
+
+  if (!slider) return;
+
+  const slides = slider.querySelectorAll(".ph-slide");
+  const dots = slider.querySelectorAll(".ph-dot");
+
+  const prevButton = slider.querySelector("[data-ph-prev]");
+  const nextButton = slider.querySelector("[data-ph-next]");
+
+  let currentSlide = 0;
+
+  function showSlide(index) {
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      const active = i === currentSlide;
+
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+
+    dots.forEach((dot, i) => {
+      const active = i === currentSlide;
+
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-pressed", String(active));
+    });
+
+  }
+
+  
+  
+  prevButton.addEventListener("click", function () {
+    showSlide(currentSlide - 1);
+  });
+
+  nextButton.addEventListener("click", function () {
+    showSlide(currentSlide + 1);
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", function () {
+      showSlide(index);
+    });
+  });
+
+  showSlide(0);
+
+
+
+})();
+</script>
+
+<script>
+/* =================================
+   파란고등학교 페이지 이동 전달
+================================= */
+
+document.addEventListener("click", function (event) {
+
+  // 일반 브라우저에서 직접 열었을 때는 기존 링크 사용
+  if (window.parent === window) return;
+
+  const link = event.target.closest("a[href]");
+
+  if (!link) return;
+
+  // 새 탭 및 특수 클릭은 기존 동작 유지
+  if (
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey ||
+    event.button !== 0 ||
+    link.target === "_blank"
+  ) {
+    return;
+  }
+
+  const href = link.getAttribute("href");
+
+  if (!href || href.startsWith("#")) return;
+
+  const destination = new URL(href, window.location.href);
+
+  const page = destination.pathname.split("/").pop();
+
+  const schoolPages = [
+  "paran-high.html",
+  "paran-goals.html",
+  "paran-staff.html"
+];
+
+  if (!schoolPages.includes(page)) return;
+
+  // IE 창에 페이지 이동 요청 전달
+  event.preventDefault();
+
+  window.parent.postMessage({
+    type: "PARAN_PAGE_MOVE",
+    page: page
+  }, "*");
+
+});
+</script>
+
+<script>
+(() => {
+
+  // =================================
+  // 이벤트 013 : 정보 교사 편태□ 화면 노출 감지
+  // =================================
+
+  // 교직원 조직도에서 정보 교사 찾기
+  const teacherRow = Array.from(
+  document.querySelectorAll(".ps-chart .ps-dept-card li")
+).find(row =>
+  row.querySelector("span")?.textContent.trim() === "정보" &&
+  row.querySelector("strong")?.textContent.trim() === "김태□"
+);
+
+  // 게임 내부 iframe에서만 실행
+  if (!teacherRow || window.parent === window) return;
+
+  // 정보 교사 행이 실제로 보이는지 감지
+  const teacherObserver = new IntersectionObserver(entries => {
+
+    for (const entry of entries) {
+
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.75) {
+  continue;
+}
+
+      // 부모 게임 화면에 독백 이벤트 전달
+      window.parent.postMessage({
+        type: "PARAN_TEACHER_SEEN",
+        subject: "정보",
+        teacher: "김태□"
+      }, "*");
+
+      // 최초 발견 후 감지 종료
+      teacherObserver.disconnect();
+      break;
+    }
+
+     }, {
+    root: null,
+    rootMargin: "0px 0px -80px 0px",
+    threshold: 0.75
+  });
+
+  teacherObserver.observe(teacherRow);
+
+})();
+</script>
+
+</body>
+</html>

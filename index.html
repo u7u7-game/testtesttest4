@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>testtesttest3</title>
+
+<style>
+  /* ========================================
+     게임 외부 브라우저 화면
+  ======================================== */
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000000;
+  }
+
+    /* ========================================
+     게임 화면 기본 크기: 1280x720
+     PC 및 Phase 4 원본 구도 보호
+  ======================================== */
+
+  #game-stage {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+
+    width: 1280px;
+    height: 720px;
+
+    transform: translate(-50%, -50%);
+  }
+
+  #game-frame {
+    display: block;
+
+    width: 1280px;
+    height: 720px;
+
+    border: none;
+    margin: 0;
+    padding: 0;
+
+    background: #000000;
+    transform-origin: center center;
+  }
+
+  /* ========================================
+     터치 기기: 실제 화면 크기로 표시
+  ======================================== */
+
+  html[data-game-layout="adaptive"] #game-stage {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  html[data-game-layout="adaptive"] #game-frame {
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="game-stage">
+  <iframe
+    id="game-frame"
+    data-src="./game.html"
+    title="MyGame"
+    allow="autoplay"
+  ></iframe>
+</div>
+
+
+<!-- ========================================
+     PC 전용 게임 접속 안내
+======================================== -->
+
+<div id="pc-only-notice" hidden>
+  <div class="pc-only-icon">🖥️</div>
+  <h1>PC 전용 게임</h1>
+  <p>
+    본 게임은 PC 환경에서만 플레이할 수 있습니다.
+  </p>
+  <p>
+    데스크톱 또는 노트북에서<br>
+    다시 접속해 주세요.
+  </p>
+</div>
+
+<style>
+  #pc-only-notice[hidden] {
+    display: none !important;
+  }
+
+  #pc-only-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 24px;
+
+    background: #080808;
+    color: #ffffff;
+
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    text-align: center;
+  }
+
+  .pc-only-icon {
+    font-size: 46px;
+    margin-bottom: 20px;
+  }
+
+  #pc-only-notice h1 {
+    margin: 0 0 18px;
+    font-size: 24px;
+  }
+
+  #pc-only-notice p {
+    margin: 6px 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbbbbb;
+  }
+</style>
+
+<script>
+  /* 스마트폰 및 태블릿 판별 */
+  const pcOnlyUserAgent = navigator.userAgent;
+
+  const pcOnlyMobile =
+    /Android|iPhone|iPad|iPod|Mobile|Tablet|Kindle|Silk/i
+      .test(pcOnlyUserAgent);
+
+  /* 데스크톱 사이트 요청 상태의 iPadOS 판별 */
+  const pcOnlyIPad =
+    navigator.platform === "MacIntel" &&
+    navigator.maxTouchPoints > 1;
+
+  const pcOnlyBlocked = pcOnlyMobile || pcOnlyIPad;
+
+  const pcOnlyStage =
+    document.getElementById("game-stage");
+
+  const pcOnlyFrame =
+    document.getElementById("game-frame");
+
+  if (pcOnlyBlocked) {
+    /* 스마트폰·태블릿에서는 게임을 실행하지 않음 */
+    pcOnlyStage.style.display = "none";
+
+    document.getElementById(
+      "pc-only-notice"
+    ).hidden = false;
+  } else {
+    /* PC에서는 기존 게임 그대로 실행 */
+    pcOnlyFrame.src = pcOnlyFrame.dataset.src;
+  }
+</script>
+
+
+<script>
+/* ========================================
+   디바이스별 화면 처리
+   PC: 1280x720 유지
+   터치 기기: 실제 화면 크기 사용
+   Phase 4 방: 기존 인물 구도 보호
+======================================== */
+
+const GAME_WIDTH = 1280;
+const GAME_HEIGHT = 720;
+
+const gameFrame = document.getElementById("game-frame");
+
+let gameSceneObserver = null;
+
+function getGameDocument() {
+  try {
+    return gameFrame.contentDocument;
+  } catch (error) {
+    return null;
+  }
+}
+
+function resizeGame() {
+  const screenWidth = document.documentElement.clientWidth;
+  const screenHeight = document.documentElement.clientHeight;
+
+  // 기기 모델명 대신 입력 방식으로 구분
+  const touchPrimary = window.matchMedia(
+    "(pointer: coarse)"
+  ).matches;
+
+  const touchWithoutMouse =
+    navigator.maxTouchPoints > 0 &&
+    !window.matchMedia("(any-pointer: fine)").matches;
+
+  const touchLayout = touchPrimary || touchWithoutMouse;
+
+  // 가로 / 세로 방향 판별
+  const orientation = screenWidth >= screenHeight
+    ? "landscape"
+    : "portrait";
+
+  // 기기 종류 판별
+  const deviceType = !touchLayout
+    ? "desktop"
+    : Math.min(screenWidth, screenHeight) <= 600
+      ? "phone"
+      : "tablet";
+
+  const gameDocument = getGameDocument();
+
+    // 모바일과 태블릿에서는 Phase 4도 실제 화면 크기 사용
+  // 인물과 자막 배치는 phase4.js의 모바일 CSS에서 조절
+  const adaptive = touchLayout;
+
+  document.documentElement.dataset.gameLayout =
+    adaptive ? "adaptive" : "desktop";
+
+  if (adaptive) {
+    // 일반 모바일 게임 화면
+    gameFrame.style.transform = "none";
+  } else {
+    // PC 또는 Phase 4 원본 구도
+    const scale = Math.min(
+      screenWidth / GAME_WIDTH,
+      screenHeight / GAME_HEIGHT
+    );
+
+    gameFrame.style.transform = `scale(${scale})`;
+  }
+
+  // 게임 내부에 기기 정보 전달
+  if (gameDocument?.documentElement) {
+    const html = gameDocument.documentElement;
+
+    html.dataset.deviceType = deviceType;
+    html.dataset.deviceOrientation = orientation;
+    html.dataset.displayMode =
+      adaptive ? "adaptive" : "scaled";
+  }
+}
+
+/* ========================================
+   Phase 4 방 등장 감지
+======================================== */
+
+function watchGameScene() {
+  gameSceneObserver?.disconnect();
+
+  const gameDocument = getGameDocument();
+
+  if (!gameDocument?.body) {
+    resizeGame();
+    return;
+  }
+
+  let roomWasOpen = Boolean(
+    gameDocument.getElementById("phase4-room-background")
+  );
+
+  gameSceneObserver = new MutationObserver(() => {
+    const roomIsOpen = Boolean(
+      gameDocument.getElementById("phase4-room-background")
+    );
+
+    if (roomWasOpen === roomIsOpen) return;
+
+    roomWasOpen = roomIsOpen;
+
+    resizeGame();
+  });
+
+  gameSceneObserver.observe(gameDocument.body, {
+    childList: true,
+    subtree: true
+  });
+
+  resizeGame();
+}
+
+/* ========================================
+   최초 실행 / 화면 크기 변경
+======================================== */
+
+resizeGame();
+
+window.addEventListener("resize", resizeGame);
+
+window.addEventListener("orientationchange", resizeGame);
+
+gameFrame.addEventListener("load", watchGameScene);
+
+</script>
+
+</body>
+</html>
