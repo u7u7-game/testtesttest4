@@ -369,7 +369,11 @@
 
           button.type = "button";
           button.textContent =
-            "▶ 소리 켜고 영상 재생";
+  video.src.includes("memory.mp4")
+    ? "기억을 떠올린다"
+    : video.src.includes("transition.mp4")
+      ? "새로운 기억을 마주한다"
+      : "▶ 소리 켜고 영상 재생";
 
           button.style.cssText =
             "position:fixed;" +

@@ -234,41 +234,41 @@ video.addEventListener("playing", () => {
   video.style.opacity = "1";
 });
 
-    // 영상 재생 시도
+      // ========================================
+  // 기억 영상 재생
+  // PC 기존 방식 유지 / 모바일 소리 재생 보장 시도
+  // ========================================
+
   const tryPlay = async () => {
+    const isPhone =
+      document.documentElement.dataset.deviceType === "phone";
+
+    // 모바일에서는 음소거 상태로 재생하지 않음
+    if (isPhone) {
+      video.muted = false;
+      video.defaultMuted = false;
+      video.removeAttribute("muted");
+    }
+
     try {
       await video.play();
       playButton.hidden = true;
     } catch (error) {
-      console.warn("[게임] 영상 자동 재생이 차단되었습니다.", error);
+      console.warn(
+        "[게임] 기억 영상 재생 실패:",
+        error
+      );
 
-      const isPhone =
-        document.documentElement.dataset.deviceType === "phone";
-
-      // PC는 원래 코드의 동작 그대로 유지
+      // PC 기존 동작 유지
       if (!isPhone) {
         playButton.hidden = false;
         return;
       }
 
-      // 스마트폰: 버튼 없이 음소거 자동재생 재시도
-      playButton.hidden = true;
-
-      try {
-        video.muted = true;
-        video.defaultMuted = true;
-        video.setAttribute("muted", "");
-
-        await video.play();
-      } catch (mutedError) {
-        console.warn(
-          "[게임] 기억 영상 자동재생 실패",
-          mutedError
-        );
-
-        // 재생이 불가능해도 게임 진행이 멈추지 않도록
-        video.dispatchEvent(new Event("ended"));
-      }
+      // 스마트폰: 음소거로 넘기지 않고
+      // 사용자 터치를 통해 소리와 함께 재생
+      playButton.textContent = "▶ 소리 켜고 영상 재생";
+      playButton.hidden = false;
     }
   };
 

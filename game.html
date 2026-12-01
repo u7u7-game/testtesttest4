@@ -5648,32 +5648,39 @@ html:is([data-game-phase="1"], [data-game-phase="4"]) .metube-page .metube-conti
     line-height: 1.5;
   }
 
-  /* 대화방 상단 */
+    /* 대화방 상단: 스마트폰 왼쪽 정렬 */
   .nc-chat-page .nc-chat-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
     flex: 0 0 auto;
-    padding: 9px 10px;
-    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    padding: 9px 8px;
+    box-sizing: border-box;
   }
 
-    /* 모바일 전용 대화 목록 복귀 버튼 */
+  /* 뒤로가기: 헤더 맨 왼쪽 */
   .nc-chat-page .nc-chat-list-back {
     appearance: none;
-    display: inline-flex;
+    -webkit-appearance: none;
+    display: flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 36px;
-
-    width: 36px;
+    flex: 0 0 28px;
+    width: 28px;
+    min-width: 28px;
+    max-width: 28px;
     height: 38px;
     min-height: 38px;
     margin: 0;
     padding: 0;
-
-    background: transparent;
-    border: none;
+    border: 0;
     border-radius: 0;
+    background: transparent;
     box-shadow: none;
-
     color: #354b46;
     font-size: 30px;
     font-weight: 400;
@@ -5681,33 +5688,53 @@ html:is([data-game-phase="1"], [data-game-phase="4"]) .metube-page .metube-conti
     cursor: pointer;
   }
 
-  /* 프로필 사진과 이름을 뒤로가기 바로 옆에 배치 */
+  /* 프로필 사진과 이름을 뒤로가기 바로 옆에 */
   .nc-chat-page .nc-chat-profile-link {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     flex: 1 1 auto;
+    width: auto;
     min-width: 0;
     gap: 8px;
     margin: 0;
     padding: 0;
+    text-align: left;
   }
 
-  /* 이름과 개인 메시지는 왼쪽 정렬 */
+  /* 프로필 사진 고정 */
+  .nc-chat-page .nc-chat-profile-link .nc-chat-avatar {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    margin: 0;
+  }
+
+  /* 이름과 개인 메시지 왼쪽 정렬 */
   .nc-chat-page .nc-chat-header-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
+    flex: 1 1 auto;
+    width: auto;
     min-width: 0;
     gap: 4px;
     margin: 0;
+    padding: 0;
     text-align: left;
   }
 
-  /* 이름과 설명의 기존 글꼴 유지 */
   .nc-chat-page .nc-chat-header-text strong,
   .nc-chat-page .nc-chat-header-text small {
     text-align: left;
+  }
+
+  /* 더보기 아이콘 오른쪽 끝 유지 */
+  .nc-chat-page .nc-chat-more-icon {
+    flex: 0 0 auto;
+    margin-left: auto;
   }
 
   /* 대화 내용 스크롤 */

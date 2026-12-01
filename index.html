@@ -70,10 +70,84 @@
     height: 100%;
     transform: none !important;
   }
+
+/* ========================================
+   스마트폰 가로 모드 차단
+   PC 화면에는 적용하지 않음
+======================================== */
+
+#phone-portrait-notice {
+  display: none;
+}
+
+@media (orientation: landscape)
+       and (pointer: coarse)
+       and (max-height: 650px) {
+
+  #game-stage {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #phone-portrait-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: #080808;
+    color: #ffffff;
+
+    font-family: "Malgun Gothic", sans-serif;
+    text-align: center;
+  }
+
+  #phone-portrait-notice .phone-rotate-icon {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  #phone-portrait-notice .phone-rotate-title {
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  #phone-portrait-notice .phone-rotate-description {
+    font-size: 14px;
+    color: #aaaaaa;
+    line-height: 1.7;
+  }
+}
+
 </style>
 </head>
 
 <body>
+
+  <!-- ========================================
+     스마트폰 가로 모드 안내 화면
+======================================== -->
+
+<div id="phone-portrait-notice">
+  <div class="phone-rotate-icon">↻</div>
+
+  <div class="phone-rotate-title">
+    세로 화면으로 돌려주세요
+  </div>
+
+  <div class="phone-rotate-description">
+    이 게임은 스마트폰 세로 화면에 최적화되어 있습니다.
+    <div>기기를 세로로 돌리면 게임 화면으로 돌아갑니다.</div>
+  </div>
+</div>
 
 <div id="game-stage">
   <iframe

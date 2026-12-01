@@ -76,6 +76,96 @@
       height: min(800px, calc(100dvh - 32px));
     }
 
+        /* ========================================
+       스마트폰 전용: Phase 3 상단바 공통 정렬
+       PC 기존 디자인 및 위치 유지
+    ======================================== */
+
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-head,
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-list-top {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+
+      width: 100% !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      flex: 0 0 52px !important;
+
+      gap: 5px !important;
+      padding: 0 8px !important;
+      box-sizing: border-box;
+    }
+
+    /* 뒤로가기 버튼 위치 및 터치 영역 통일 */
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-head .p3-back,
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-list-top .p3-back {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      flex: 0 0 28px !important;
+      width: 28px !important;
+      min-width: 28px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      font-size: 30px !important;
+      line-height: 1 !important;
+
+      transform: translateY(2px) !important;
+      touch-action: manipulation;
+    }
+
+    /* 문자 대화방 이름 왼쪽 정렬 */
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-head-text {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+
+      flex: 0 1 auto !important;
+      width: auto !important;
+      min-width: 0;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      position: static !important;
+      transform: none !important;
+      text-align: left !important;
+    }
+
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-head-name,
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-list-top-title {
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      line-height: 1.3 !important;
+    }
+
+    /* 전화, 검색, 더보기 등 오른쪽 메뉴 */
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-head-actions,
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-rec-header-actions,
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-call-toolbar-icons {
+      margin-left: auto !important;
+      flex-shrink: 0;
+    }
+
     /* ========================================
        스마트폰 가로 모드
        낮은 화면에서 문자 목록과 대화방 최적화
@@ -93,75 +183,6 @@
       /* 상단 상태바 높이 */
       html[data-device-type="phone"] #phase3-phone-status {
         flex: 0 0 26px;
-      }
-
-            /* ========================================
-         스마트폰 전용: Phase 3 상단바 정렬
-         PC 기존 설정 유지
-      ======================================== */
-
-      /* 문자, 통화 기록, 녹음 파일 상단바 */
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-head,
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-list-top {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 8px !important;
-
-        height: 52px !important;
-        min-height: 52px !important;
-        flex: 0 0 52px !important;
-
-        padding: 0 12px !important;
-        box-sizing: border-box;
-      }
-
-      /* 뒤로가기 버튼 크기와 위치 통일 */
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-head .p3-back,
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-list-top .p3-back {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-
-        width: 32px !important;
-        min-width: 32px !important;
-        height: 40px !important;
-        min-height: 40px !important;
-        flex: 0 0 32px !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        font-size: 30px !important;
-        line-height: 1 !important;
-
-        transform: translateY(2px) !important;
-        touch-action: manipulation;
-      }
-
-      /* 상단 제목 공통 정렬 */
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-head-text,
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-list-top-title {
-        min-width: 0;
-        margin: 0 !important;
-        padding: 0 !important;
-        text-align: left !important;
-      }
-
-      /* 오른쪽 검색·더보기 버튼은 오른쪽 끝 */
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-head-actions,
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-rec-header-actions,
-      html[data-device-type="phone"]
-      #phase3-phone-screen .p3-call-toolbar-icons {
-        margin-left: auto !important;
       }
 
       /* 문자 목록 도구 영역 */
