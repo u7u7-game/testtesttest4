@@ -1278,7 +1278,9 @@ transform: "translate(-50%, -50%) scale(1.2)",
     );
   });
 
-  wonbin.src = "./images/wonbin.png";
+  wonbin.src = isPhase4PhonePortrait()
+  ? "./images/wonbin-mobile-portrait.png"
+  : "./images/wonbin.png";
 
   if (!(await imageReady)) {
     console.warn("원빈 이미지 로드 실패");
@@ -1351,7 +1353,9 @@ transform: "translate(-50%, -50%) scale(1.12)",
     );
   });
 
-  anton.src = "./images/anton.png";
+  anton.src = isPhase4PhonePortrait()
+  ? "./images/anton-mobile-portrait.png"
+  : "./images/anton.png";
 
   if (!(await imageReady)) {
     console.warn("찬영 이미지 로드 실패");
@@ -1429,7 +1433,9 @@ transform: "translate(-50%, -50%) scale(1.08)",
     );
   });
 
-  eunseok.src = "./images/eunseok.png";
+  eunseok.src = isPhase4PhonePortrait()
+  ? "./images/eunseok-mobile-portrait.png"
+  : "./images/eunseok.png";
 
   if (!(await imageReady)) {
     console.warn(
@@ -1880,7 +1886,9 @@ document.addEventListener(
       );
     });
 
-    portrait.src = "./images/sohee_(3).png";
+    portrait.src = isPhase4PhonePortrait()
+  ? "./images/sohee-mobile-portrait.png"
+  : "./images/sohee_(3).png";
 
 
     /* ========================================
