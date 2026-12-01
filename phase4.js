@@ -1740,6 +1740,11 @@ document.addEventListener(
   display: none;
 }
 
+/* ========================================
+   스마트폰 전용 PNG 초상화 2x2 배치
+   기존 카드 디자인 사용하지 않음
+======================================== */
+
 @media (max-width: 650px) and (orientation: portrait) {
 
   html[data-device-type="phone"]
@@ -1750,105 +1755,81 @@ document.addEventListener(
   html[data-device-type="phone"]
   #phase4-room-background #phase4-mobile-cast-grid {
     position: absolute;
+
     left: 10px;
     right: 10px;
+
     top: calc(env(safe-area-inset-top, 0px) + 18px);
+
     bottom: calc(
       clamp(184px, 24dvh, 240px) +
       max(28px, env(safe-area-inset-bottom, 0px))
     );
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
     gap: 12px;
 
     z-index: 9;
     pointer-events: none;
   }
 
+  /* 기존 파란색 카드, 테두리, 그림자 제거 */
   html[data-device-type="phone"]
   #phase4-room-background .phase4-mobile-cast-slot {
     position: relative;
+
+    min-width: 0;
     min-height: 0;
+
     overflow: hidden;
 
-    border: 2px solid rgba(255, 255, 255, 0.78);
-    border-radius: 10px;
+    border: none;
+    border-radius: 0;
 
-    background: rgba(23, 51, 225, 0.92);
-
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-      0 10px 22px rgba(0, 0, 0, 0.32);
+    background: transparent;
+    box-shadow: none;
   }
 
+  /* 기존 카드 위의 그라데이션 제거 */
   html[data-device-type="phone"]
   #phase4-room-background .phase4-mobile-cast-slot::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.08),
-        rgba(0, 0, 0, 0.16)
-      );
-
-    pointer-events: none;
+    content: none;
+    display: none;
   }
 
+  /* PNG 자체를 칸 크기에 맞게 표시 */
   html[data-device-type="phone"]
   #phase4-room-background .phase4-mobile-cast-image {
     position: absolute !important;
-    left: 50% !important;
-    top: auto !important;
+
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
     bottom: 0 !important;
 
-    width: auto !important;
-    height: 124% !important;
+    width: 100% !important;
+    height: 100% !important;
 
-    max-width: none !important;
-    max-height: none !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
 
     object-fit: contain !important;
-    transform:
-      translateX(-50%)
-      scale(var(--phase4-mobile-scale, 1)) !important;
-    transform-origin: center bottom !important;
+    object-position: center center !important;
+
+    transform: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
 
     pointer-events: none !important;
   }
 
-  html[data-device-type="phone"]
-  #phase4-room-background
-  .phase4-slot-wonbin .phase4-mobile-cast-image {
-    left: 45% !important;
-    --phase4-mobile-scale: 1.08;
-  }
-
-  html[data-device-type="phone"]
-  #phase4-room-background
-  .phase4-slot-sohee .phase4-mobile-cast-image {
-    left: 50% !important;
-    --phase4-mobile-scale: 0.98;
-  }
-
-  html[data-device-type="phone"]
-  #phase4-room-background
-  .phase4-slot-anton .phase4-mobile-cast-image {
-    left: 52% !important;
-    --phase4-mobile-scale: 1.06;
-  }
-
-  html[data-device-type="phone"]
-  #phase4-room-background
-  .phase4-slot-eunseok .phase4-mobile-cast-image {
-    left: 54% !important;
-    --phase4-mobile-scale: 1.12;
-  }
-
+  /* 모바일 이름표 크기만 유지 */
   html[data-device-type="phone"]
   #phase4-room-background .phase4-sohee-name {
     left: 12px;
