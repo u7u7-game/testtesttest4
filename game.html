@@ -2409,18 +2409,31 @@ html:is([data-game-phase="1"], [data-game-phase="4"]) .metube-page .metube-conti
     margin-top: 0 !important;
   }
 
-  /* 이어보기 영상: 모바일에서는 세로 배치 */
+    /* 이어보기 영상: 모바일에서도 가로 슬라이드 */
   .metube-page .metube-continue-row {
     display: flex;
-    flex-direction: column;
-    gap: 18px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
     width: 100%;
+    max-width: 100%;
+    gap: 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
   }
 
+  /* 다른 추천 영상과 동일한 카드 크기 */
   .metube-page .metube-continue-row .metube-video {
-    flex: 0 0 auto;
-    width: 100%;
+    flex: 0 0 min(220px, 82%);
+    width: auto;
     min-width: 0;
+
+    scroll-snap-align: start;
   }
 
   /* 이어보기 썸네일도 가로 16:9 유지 */
@@ -14481,6 +14494,7 @@ setInterval(updateClock, 30000);
 
 </script>
 
+<script src="./mobile-audio-fix.js"></script>
 <script src="./intro-scene.js"></script>
 <script src="./story-bubble.js"></script>
 <script src="./story-events.js"></script>

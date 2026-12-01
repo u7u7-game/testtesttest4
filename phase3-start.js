@@ -17,7 +17,7 @@ const isPhase3Phone =
 let mobileDeleteAudioContext = null;
 let mobileDeleteAudioBuffer = null;
 
-if (isPhase3Phone) {
+if (isPhase3Phone && !window.mobileAudioFix?.isPhone()) {
   mobileDeleteAudioContext =
     new (window.AudioContext || window.webkitAudioContext)();
 
@@ -868,7 +868,7 @@ const p3IsPhone =
 let p3MessageAudioContext = null;
 let p3MessageAudioBuffer = null;
 
-if (p3IsPhone) {
+if (p3IsPhone && !window.mobileAudioFix?.isPhone()) {
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
 
