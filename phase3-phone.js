@@ -877,7 +877,7 @@
    Phase 3 - 문자 목록 / 대화방 헤더 위치 통일
 ======================================== */
 
-/* 두 화면의 상단바를 완전히 동일한 크기로 */
+/* PC 기존 헤더 설정 유지 */
 #phase3-phone-screen .p3-head,
 #phase3-phone-screen .p3-list-top {
   display: flex !important;
@@ -894,7 +894,6 @@
   border-bottom: 1px solid #f0f1f4;
 }
 
-/* 문자 목록의 '메시지' 글씨를 '아버지'와 동일하게 */
 #phase3-phone-screen .p3-list-top-title {
   font-size: 18px !important;
   font-weight: 600 !important;
@@ -902,12 +901,121 @@
   color: #20242a !important;
 }
 
-/* 두 화면에서 뒤로가기 버튼의 공간 크기 통일 */
 #phase3-phone-screen .p3-head .p3-back,
 #phase3-phone-screen .p3-list-top .p3-back {
   width: 26px !important;
   height: 26px !important;
   flex: 0 0 26px !important;
+}
+
+/* ========================================
+   스마트폰 세로 전용 헤더 정렬
+   설치 내역 화면과 위치 통일
+======================================== */
+
+@media (orientation: portrait) {
+
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-head,
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-list-top {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    flex: 0 0 52px !important;
+
+    gap: 8px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 뒤로가기 버튼 */
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-head > .p3-back,
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-list-top > .p3-back {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: static !important;
+
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 32px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-size: 30px !important;
+    line-height: 1 !important;
+
+    transform: none !important;
+  }
+
+  /* 아버지 및 다른 발신자 이름 */
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-head-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+
+    position: static !important;
+
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+    transform: none !important;
+  }
+
+  /* 메시지 목록 제목 */
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-list-top-title {
+    display: block !important;
+    position: static !important;
+
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+
+    text-align: left !important;
+    transform: none !important;
+  }
+
+  /* 대화방 발신자 이름 */
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-head-name {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+  /* 전화·검색·더보기 오른쪽 끝 */
+  html[data-device-type="phone"]
+  #phase3-phone-screen .p3-head-actions {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
 }
 
 

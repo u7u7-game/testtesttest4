@@ -634,14 +634,85 @@ style.textContent += `
 
 
 
-/* 비밀친구 채팅방 상단 - 갤럭시 메시지 앱과 위치 통일 */
+/* ========================================
+   비밀친구 채팅방 상단 정렬
+   PC 기존 설정 유지 / 스마트폰 전용 보정
+======================================== */
+
 style.textContent += `
 
-
-  /* 상단 채팅 상대방 이름 숨기기 */
+  /* 기존 채팅 상대방 이름 숨기기 */
   #phase3-phone-screen .p3-sf-chat-name {
     display: none;
   }
+
+  /* 스마트폰 세로 전용 */
+  @media (orientation: portrait) {
+
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-sf-chat-header {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+
+      width: 100% !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      flex: 0 0 52px !important;
+
+      gap: 8px !important;
+      padding: 0 12px !important;
+
+      box-sizing: border-box !important;
+    }
+
+    /* 뒤로가기 버튼 */
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-sf-chat-back {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      position: static !important;
+
+      width: 32px !important;
+      min-width: 32px !important;
+      max-width: 32px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      flex: 0 0 32px !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      font-size: 30px !important;
+      line-height: 1 !important;
+
+      transform: none !important;
+    }
+
+    /* 채팅 제목 */
+    html[data-device-type="phone"]
+    #phase3-phone-screen .p3-sf-chat-title {
+      position: static !important;
+
+      display: block !important;
+      flex: 0 1 auto !important;
+
+      min-width: 0 !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      font-size: 18px !important;
+      line-height: 1.3 !important;
+
+      text-align: left !important;
+      transform: none !important;
+    }
+  }
+
 `;
 
 
